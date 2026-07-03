@@ -70,6 +70,9 @@ def generate_launch_description():
         ]
     )
 
+    camera_spawner = Node(package="controller_manager", executable="spawner",
+     arguments=["camera_controller"])
+
     twist_stamper = Node(
         package='twist_stamper',
         executable='twist_stamper',
@@ -111,6 +114,7 @@ def generate_launch_description():
         bridge,
         joint_state_broadcaster_spawner,
         diff_drive_spawner,
+        camera_spawner,
         twist_stamper,
         rviz,
         nav2,
