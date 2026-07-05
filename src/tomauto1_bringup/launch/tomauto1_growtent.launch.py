@@ -70,6 +70,9 @@ def generate_launch_description():
         ]
     )
 
+    camera_spawner = Node(package="controller_manager", executable="spawner",
+     arguments=["camera_controller"])
+
     twist_stamper = Node(
         package='twist_stamper',
         executable='twist_stamper',
@@ -79,6 +82,13 @@ def generate_launch_description():
             ('cmd_vel_in', '/cmd_vel'),
             ('cmd_vel_out', '/diff_drive_controller/cmd_vel')
         ]
+    )
+
+    greenhackery_camera_py_publisher = Node(
+        package='greenhackery_camera_control',
+        executable='greenhackery_camera_py_publisher',
+        name='greenhackery_camera_py_publisher',
+        output='screen'
     )
 
     rviz = Node(
@@ -111,8 +121,10 @@ def generate_launch_description():
         bridge,
         joint_state_broadcaster_spawner,
         diff_drive_spawner,
+        camera_spawner,
         twist_stamper,
         rviz,
         nav2,
-        odom_relay
+        odom_relay,
+        greenhackery_camera_py_publisher
     ])

@@ -4,12 +4,15 @@ controller_manager:
 
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
+
     diff_drive_controller:
       type: diff_drive_controller/DiffDriveController
 
+    camera_controller:
+      type: position_controllers/JointGroupPositionController
+
 diff_drive_controller:
   ros__parameters:
-
     use_stamped_vel: false
     left_wheel_names: ["back_left_wheel_joint", "front_left_wheel_joint"]
     right_wheel_names: ["back_right_wheel_joint", "front_right_wheel_joint"]
@@ -25,3 +28,10 @@ diff_drive_controller:
     linear.x.min_velocity: -1.0
     angular.z.max_velocity: 1.0
     angular.z.min_velocity: -1.0
+
+camera_controller:
+  ros__parameters:
+    joints:
+      - camera_pan_joint
+      - camera_tilt_joint
+    interface_name: position
