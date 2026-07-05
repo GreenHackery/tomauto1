@@ -24,7 +24,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'greenhackery_camera_teleop = greenhackery_camera_control.greenhackery_camera_teleop:main'
+            'greenhackery_camera_teleop = greenhackery_camera_control.greenhackery_camera_teleop:main',
+            'greenhackery_camera_py_publisher = greenhackery_camera_control.greenhackery_camera_py_publisher:main',
         ],
     },
 )

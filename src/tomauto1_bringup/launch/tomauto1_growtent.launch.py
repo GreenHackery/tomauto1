@@ -84,6 +84,13 @@ def generate_launch_description():
         ]
     )
 
+    greenhackery_camera_py_publisher = Node(
+        package='greenhackery_camera_control',
+        executable='greenhackery_camera_py_publisher',
+        name='greenhackery_camera_py_publisher',
+        output='screen'
+    )
+
     rviz = Node(
         package='rviz2',
         executable='rviz2',
@@ -118,5 +125,6 @@ def generate_launch_description():
         twist_stamper,
         rviz,
         nav2,
-        odom_relay
+        odom_relay,
+        greenhackery_camera_py_publisher
     ])
