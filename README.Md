@@ -6,6 +6,8 @@ ROS2 Jazzy
 colcon build
 source ~/.bashrc
 ros2 launch tomauto1_bringup tomauto1_growtent.launch.py
+pkill -9 -f "ros2|gzserver|gzclient|rviz2|robot_state_publisher|component_container"
+
 ```
 ### Publish a message to position the camera
 ```
